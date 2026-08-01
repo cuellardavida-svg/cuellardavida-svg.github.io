@@ -3,6 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Solarpunk framework: transitioning from linear extraction to regenerative communal wealth.">
+    <meta name="title" content="The Architecture of the Syntropic Epoch">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://cuellardavida-svg.github.io/">
+    <meta itemprop="name" content="The Architecture of the Syntropic Epoch">
+    <meta itemprop="description" content="A Solarpunk framework: transitioning from linear extraction to regenerative communal wealth.">
+    <meta itemprop="image" content="https://cuellardavida-svg.github.io/preview.png">
+    <meta property="og:title" content="The Architecture of the Syntropic Epoch">
+    <meta property="og:description" content="A Solarpunk framework: transitioning from linear extraction to regenerative communal wealth.">
+    <meta property="og:image" content="https://cuellardavida-svg.github.io/preview.png">
+    <meta property="og:url" content="https://cuellardavida-svg.github.io/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Architecture of the Syntropic Epoch">
+    <meta name="twitter:description" content="A Solarpunk framework: transitioning from linear extraction to regenerative communal wealth.">
+    <meta name="twitter:image" content="https://cuellardavida-svg.github.io/preview.png">
     <title>The Architecture of the Syntropic Epoch</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -100,9 +116,18 @@
             <a href="#maxims" class="nav-link cursor-pointer">Maxims</a>
         </div>
         <div class="md:hidden">
-            <button id="mobileMenuBtn" class="text-accent-green">☰</button>
+            <button id="mobileMenuBtn" class="text-2xl leading-none text-accent-green" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false">☰</button>
         </div>
     </nav>
+    <div id="mobileMenu" class="hidden md:hidden fixed top-16 inset-x-0 z-40 bg-white/95 backdrop-blur border-b border-[#e8eee5] shadow-sm">
+        <div class="px-6 py-4 flex flex-col gap-3 text-sm font-semibold uppercase tracking-widest">
+            <a href="#ecology" class="nav-link">Ecology</a>
+            <a href="#psychology" class="nav-link">Psychology</a>
+            <a href="#economics" class="nav-link">Economics</a>
+            <a href="#agroforestry" class="nav-link">Biology</a>
+            <a href="#maxims" class="nav-link">Maxims</a>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <header class="pt-32 pb-20 px-6 md:px-20 lg:px-40 text-center">
@@ -403,6 +428,8 @@
             const extractiveBtn = document.getElementById('toggleExtractive');
             const synergisticBtn = document.getElementById('toggleSynergistic');
             const searchInput = document.getElementById('maximSearch');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
 
             extractiveBtn.addEventListener('click', () => {
                 extractiveBtn.classList.add('bg-white', 'text-accent-clay', 'shadow-sm');
@@ -423,6 +450,36 @@
             searchInput.addEventListener('input', (e) => {
                 renderMaxims(e.target.value);
             });
+
+            if (mobileMenuBtn && mobileMenu) {
+                const closeMobileMenu = () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                };
+
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', closeMobileMenu);
+                });
+
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 768) {
+                        closeMobileMenu();
+                    }
+                });
+
+                document.addEventListener('click', (event) => {
+                    const target = event.target;
+                    if (!mobileMenu.classList.contains('hidden') && target instanceof Node && !mobileMenu.contains(target) && !mobileMenuBtn.contains(target)) {
+                        closeMobileMenu();
+                    }
+                });
+            }
         }
 
         function renderHSD(type) {

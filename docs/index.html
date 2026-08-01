@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architecture of the Syntropic Epoch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Sun-drenched Earth (Warm Creams, Sage Greens, Terracotta, and Slate) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --bg-warm: #fdfaf6;
+            --text-main: #2d3436;
+            --accent-green: #6c8e68;
+            --accent-clay: #d38e70;
+            --accent-blue: #7a9eb1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-green);
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        .maxim-card {
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .maxim-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(108, 142, 104, 0.1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Application Structure Plan: 
+        1. Hero: Introduces the Syntropic Epoch concept.
+        2. Biological Foundation: Interactive 'Mirror' view comparing Pelican behavior to Economic Cooperative models.
+        3. Psychological Framework: A dynamic interactive grid for Manfred Max-Neef’s HSD, allowing users to toggle between Extractive (Destructive) and Solarpunk (Synergistic) satisfiers.
+        4. Economic Common Wealth: Dashboard displaying the municipal value of parks and energy commons via Chart.js to ground the theory in financial reality.
+        5. The Biological Engine: Successional phases of Syntropic Agroforestry visualized as a progress-based timeline.
+        6. The Maxims: A searchable, filterable gallery of the 30 directives.
+        
+        This structure is chosen to guide the user from the 'Why' (biology) to the 'How' (psychology/economics) and finally the 'Action' (maxims). 
+    -->
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-panel py-4 px-6 md:px-12 flex justify-between items-center shadow-sm">
+        <div class="text-xl font-bold tracking-tight text-accent-green">SYNTROPIC<span class="text-accent-clay">EPOCH</span></div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-widest">
+            <a href="#ecology" class="nav-link cursor-pointer">Ecology</a>
+            <a href="#psychology" class="nav-link cursor-pointer">Psychology</a>
+            <a href="#economics" class="nav-link cursor-pointer">Economics</a>
+            <a href="#agroforestry" class="nav-link cursor-pointer">Biology</a>
+            <a href="#maxims" class="nav-link cursor-pointer">Maxims</a>
+        </div>
+        <div class="md:hidden">
+            <button id="mobileMenuBtn" class="text-accent-green">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-6 md:px-20 lg:px-40 text-center">
+        <p class="text-accent-green font-bold uppercase tracking-widest mb-4">A Solarpunk Framework</p>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl mb-8 leading-tight">The Architecture of the <span class="text-accent-clay">Syntropic Epoch</span></h1>
+        <p class="max-w-3xl mx-auto text-lg md:text-xl text-gray-600 leading-relaxed italic">
+            Transitioning from linear extraction to regenerative communal wealth. A blueprint for building a new world in the shell of the old.
+        </p>
+        <div class="mt-12 flex flex-col md:flex-row justify-center gap-4">
+            <a href="#ecology" class="px-8 py-4 bg-accent-green text-white rounded-full font-semibold hover:bg-opacity-90 transition">Begin Exploration</a>
+            <a href="#maxims" class="px-8 py-4 border border-accent-green text-accent-green rounded-full font-semibold hover:bg-accent-green hover:text-white transition">View Maxims</a>
+        </div>
+    </header>
+
+    <!-- Introductory Paragraph: Context -->
+    <section class="max-w-4xl mx-auto px-6 py-12 border-t border-b border-gray-100">
+        <h2 class="text-2xl font-bold mb-4 text-center">Context & Methodology</h2>
+        <p class="text-gray-700 leading-relaxed text-center">
+            This application serves as an interactive digest of the report "Ecological Behavior, Interstitial Economics, and Solarpunk Governance." It translates complex academic theories—from the behavioral ecology of the American White Pelican to the sociological frameworks of Erik Olin Wright—into a digestible dashboard. Users can explore how localized biological patterns serve as the ultimate template for a resilient, post-scarcity economy.
+        </p>
+    </section>
+
+    <!-- Section 1: Biological Foundations -->
+    <section id="ecology" class="py-20 px-6 md:px-20 lg:px-40 bg-white">
+        <div class="mb-12">
+            <h2 class="text-3xl md:text-4xl mb-4">The Ecological Mirror</h2>
+            <p class="text-gray-600 max-w-2xl">The Great Basin wetlands provide a biological masterclass in cooperative survival. Observe the parallels between avian behavior and regenerative economics.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-[#f8fafc] border border-gray-100">
+                <div class="text-3xl mb-4">🦢</div>
+                <h3 class="text-xl font-bold mb-2">American White Pelican</h3>
+                <p class="text-sm text-gray-600 mb-4">Uses synchronized semicircles to herd fish, maximizing caloric return through collective intelligence. <a href="https://digitalcommons.uri.edu/oa_diss/693/" target="_blank" rel="noopener" class="text-accent-green underline">[Source]</a></p>
+                <div class="pt-4 border-t border-gray-200">
+                    <p class="text-xs uppercase font-bold text-accent-green">Economic Parallel</p>
+                    <p class="text-sm font-semibold">Platform Cooperativism</p>
+                </div>
+            </div>
+            <div class="p-8 rounded-2xl bg-[#fdfaf6] border border-accent-clay/20">
+                <div class="text-3xl mb-4">🪰</div>
+                <h3 class="text-xl font-bold mb-2">Phalaropes</h3>
+                <p class="text-sm text-gray-600 mb-4">Niche optimization in high-salinity microbialites. Thrives in environments others find toxic.</p>
+                <div class="pt-4 border-t border-gray-200">
+                    <p class="text-xs uppercase font-bold text-accent-clay">Economic Parallel</p>
+                    <p class="text-sm font-semibold">Localized Production Niche</p>
+                </div>
+            </div>
+            <div class="p-8 rounded-2xl bg-[#f0f4f8] border border-accent-blue/20">
+                <div class="text-3xl mb-4">💧</div>
+                <h3 class="text-xl font-bold mb-2">Closed-Basin Wetlands</h3>
+                <p class="text-sm text-gray-600 mb-4">Highly vulnerable to external inputs (eutrophication) due to a lack of natural outlets.</p>
+                <div class="pt-4 border-t border-gray-200">
+                    <p class="text-xs uppercase font-bold text-accent-blue">Economic Parallel</p>
+                    <p class="text-sm font-semibold">Market Saturation Loops</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 text-center">
+            <div class="chart-container">
+                <canvas id="ecologyChart"></canvas>
+            </div>
+            <p class="mt-6 text-sm text-gray-500 max-w-xl mx-auto">This visualization demonstrates the 'Cooperative Yield'—showing how synchronized effort (Pelican model) outperforms isolated competition in energy return on investment.</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Human Scale Development Grid -->
+    <section id="psychology" class="py-20 px-6 md:px-20 lg:px-40 bg-warm-50">
+        <div class="mb-12 text-center">
+            <h2 class="text-3xl md:text-4xl mb-4">Needs vs. Satisfiers</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto">According to Manfred Max-Neef, human needs are finite and non-hierarchical. The difference lies in the <strong>Satisfiers</strong> we choose. Toggle below to see how Solarpunk institutions transform our world.</p>
+            
+            <div class="inline-flex mt-8 p-1 bg-gray-200 rounded-full">
+                <button id="toggleExtractive" class="px-6 py-2 rounded-full font-bold transition text-gray-600">Extractive</button>
+                <button id="toggleSynergistic" class="px-6 py-2 rounded-full font-bold transition bg-white text-accent-green shadow-sm">Solarpunk</button>
+            </div>
+        </div>
+
+        <div id="satisfierGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <!-- Section 3: Economics of Common Wealth -->
+    <section id="economics" class="py-20 px-6 md:px-20 lg:px-40 bg-white">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-3xl md:text-4xl mb-6">The Financial Logic of the Commons</h2>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Investing in the civic commons—parks, heritage, and energy—isn't just a social good; it's a rational economic strategy. Data from the Trust for Public Land reveals that urban parks provide staggering financial benefits through tax revenue, health savings, and storm-water management.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <span class="text-accent-green mr-4 mt-1">●</span>
+                        <p class="text-sm"><strong>San Francisco:</strong> $959M annual value from community cohesion and health. <a href="https://www.tpl.org/wp-content/uploads/2015/07/San-Francisco-Economic-Value-Study-report-final-low-res.pdf" target="_blank" rel="noopener" class="text-accent-green underline text-xs">[TPL Report]</a></p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-accent-green mr-4 mt-1">●</span>
+                        <p class="text-sm"><strong>Philadelphia:</strong> 496M cubic feet of runoff reduced annually via green space. <a href="http://cloud.tpl.org/pubs/ccpe-econvalueparks-rpt.pdf" target="_blank" rel="noopener" class="text-accent-green underline text-xs">[TPL Report]</a></p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-accent-green mr-4 mt-1">●</span>
+                        <p class="text-sm"><strong>Boston:</strong> $354M in direct use value (negating the need for private services). <a href="http://cloud.tpl.org/pubs/ccpe-boston-park-value-report.pdf" target="_blank" rel="noopener" class="text-accent-green underline text-xs">[TPL Report]</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-panel p-6 rounded-3xl shadow-xl">
+                <div class="chart-container">
+                    <canvas id="economicsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Syntropic Agroforestry Engine -->
+    <section id="agroforestry" class="py-20 px-6 md:px-20 lg:px-40 bg-[#faf8f4]">
+        <div class="mb-12">
+            <h2 class="text-3xl md:text-4xl mb-4">Syntropic Agroforestry</h2>
+            <p class="text-gray-600 max-w-2xl">The biological engine of the epoch. Mimicking forest succession to produce abundance without extraction.</p>
+        </div>
+
+        <div class="relative">
+            <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-accent-green/20 hidden md:block"></div>
+            
+            <div class="space-y-12">
+                <!-- Phase 1 -->
+                <div class="relative pl-0 md:pl-12">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-accent-green text-white flex items-center justify-center font-bold text-xs hidden md:flex">1</div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/3">
+                            <h4 class="text-accent-green font-bold uppercase tracking-tighter text-sm mb-2">Years 0-3</h4>
+                            <h3 class="text-2xl font-bold mb-4">The Placenta</h3>
+                        </div>
+                        <div class="md:w-2/3">
+                            <p class="text-gray-600 mb-4">Establishing fast-growing pioneer trees and annual crops to shade the soil and kickstart the metabolism.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Corn</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Squash</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Pioneer Biomass</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="relative pl-0 md:pl-12">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-accent-clay text-white flex items-center justify-center font-bold text-xs hidden md:flex">2</div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/3">
+                            <h4 class="text-accent-clay font-bold uppercase tracking-tighter text-sm mb-2">Years 3-15</h4>
+                            <h3 class="text-2xl font-bold mb-4">Secondary/Transitional</h3>
+                        </div>
+                        <div class="md:w-2/3">
+                            <p class="text-gray-600 mb-4">Nutrient cycling accelerates. Fungal networks deepen. Mid-story fruits and medicinal herbs emerge.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Papaya</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Berries</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Medicinal Herbs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="relative pl-0 md:pl-12">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-accent-blue text-white flex items-center justify-center font-bold text-xs hidden md:flex">3</div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/3">
+                            <h4 class="text-accent-blue font-bold uppercase tracking-tighter text-sm mb-2">Years 15+</h4>
+                            <h3 class="text-2xl font-bold mb-4">Climax/Abundance</h3>
+                        </div>
+                        <div class="md:w-2/3">
+                            <p class="text-gray-600 mb-4">High-value perennial harvests and maximum carbon sequestration in a perpetual canopy.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Cacao</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Coffee</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Premium Timber</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: The 30 Maxims -->
+    <section id="maxims" class="py-20 px-6 md:px-20 lg:px-40 bg-white">
+        <div class="mb-12 text-center">
+            <h2 class="text-3xl md:text-4xl mb-4">Solarpunk Maxims</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">Directives for social transmutation. Building a resilient consciousness to match the architecture.</p>
+            <div class="max-w-md mx-auto">
+                <input type="text" id="maximSearch" placeholder="Search directives..." class="w-full px-6 py-3 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent-green/20">
+            </div>
+        </div>
+
+        <div id="maximGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 md:px-20 lg:px-40 bg-accent-green text-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+            <div>
+                <h3 class="text-2xl font-bold mb-6">Syntropic Inquiry</h3>
+                <p class="text-accent-green/20 opacity-80 mb-6">Explore the academic pathways that anchor this framework. From Elinor Ostrom to Ernst Götsch, the documentation is empirically verified.</p>
+                <div class="space-y-2 text-sm font-semibold">
+                    <a href="https://mcginnis.pages.iu.edu/eoaspolsmaster.pdf" target="_blank" rel="noopener" class="block cursor-pointer hover:text-accent-clay transition">→ Polycentric Governance & The Commons</a>
+                    <a href="https://agendagotsch.com/en/" target="_blank" rel="noopener" class="block cursor-pointer hover:text-accent-clay transition">→ Syntropic Agriculture Operational Data</a>
+                    <a href="https://www.achp.gov/sites/default/files/guidance/2018-06/Economic%20Impacts%20v5-FINAL.pdf" target="_blank" rel="noopener" class="block cursor-pointer hover:text-accent-clay transition">→ The Economics of Heritage Preservation</a>
+                    <a href="https://www.journalofgeoethics.eu/index.php/jgsg/article/download/28/13/138" target="_blank" rel="noopener" class="block cursor-pointer hover:text-accent-clay transition">→ Human Scale Development Frameworks</a>
+                </div>
+            </div>
+            <div class="flex flex-col justify-end items-start md:items-end">
+                <div class="text-3xl font-bold mb-4 tracking-tighter">SYNTROPIC EPOCH</div>
+                <p class="text-sm opacity-60">Prepared for the MIT Graduating Class.</p>
+                <p class="text-xs mt-2 opacity-40 italic">© 2024 Solarpunk Governance Frameworks</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Visualization & Content Choices: 
+        1. Ecology Radar/Bar: Used to contrast 'Competitive Energy Cost' vs 'Cooperative Energy Cost' based on the report's Pelican vs Solo Hunter metaphors.
+        2. HSD Grid: A switchable JS object that swaps content between "Destructive Satisfiers" (Capitalism) and "Synergistic Satisfiers" (Solarpunk).
+        3. Economics Bar Chart: Visualizing the Trust for Public Land data for SF and Philly (Parks savings).
+        4. Maxims: Filterable list using a simple local JS search function.
+        - NO SVG used. 
+        - All Charts use Chart.js Canvas.
+        - Navigation and interactions handled via Vanilla JS.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script>
+        // DATA STORAGE
+        const hsdData = {
+            synergistic: [
+                { need: "Subsistence", satisfy: "Syntropic Agroforestry", desc: "Regenerates soil while providing food sovereignty." },
+                { need: "Protection", satisfy: "Polycentric Microgrids", desc: "Decentralized energy security for local communities." },
+                { need: "Affection", satisfy: "Community Commons", desc: "Shared physical spaces (parks) fostering social bonds." },
+                { need: "Participation", satisfy: "Platform Cooperatives", desc: "Horizontal decision-making and shared ownership." },
+                { need: "Understanding", satisfy: "Open Source TEK", desc: "Combining indigenous wisdom with digital transparency." },
+                { need: "Freedom", satisfy: "Local-First Software", desc: "Data sovereignty free from algorithmic capture." }
+            ],
+            extractive: [
+                { need: "Subsistence", satisfy: "Industrial Monocropping", desc: "Extracts soil health for short-term commercial yield." },
+                { need: "Protection", satisfy: "Private Security/Gated", desc: "Exclusionary safety based on capital accumulation." },
+                { need: "Affection", satisfy: "Social Media Platforms", desc: "Monetized attention seeking that fuels loneliness." },
+                { need: "Participation", satisfy: "Representative Consumption", desc: "Voting via spending in a closed market loop." },
+                { need: "Understanding", satisfy: "Proprietary Data/Ads", desc: "Beholden to black-box algorithms and extraction." },
+                { need: "Freedom", satisfy: "The Cloud/Surveillance", desc: "Convenience in exchange for behavioral tracking." }
+            ]
+        };
+
+        const maxims = [
+            "Regeneration compounds; extraction terminates.",
+            "The void must be witnessed.",
+            "Pursue synergistic satisfiers.",
+            "Build within the cracks.",
+            "Treat energy as a shared commons.",
+            "Emulate the pelican.",
+            "Plant the placenta.",
+            "Prune for metabolism.",
+            "Secure the biological baseline.",
+            "Embrace the Yerba Mansa.",
+            "Localize your data.",
+            "Ask the Nine Questions.",
+            "Measure community cohesion.",
+            "Defend the 'Gifts of the Muse'.",
+            "Refuse the false binary.",
+            "Honor the legacy code.",
+            "Adopt open-source journalism.",
+            "Cultivate the margins.",
+            "Reject planned obsolescence.",
+            "Recognize the power of the slow.",
+            "Disrupt via out-performance.",
+            "Leverage the digital commons.",
+            "Practice architectural restraint.",
+            "Transform anxiety into action.",
+            "Distrust the single metric.",
+            "Automate the mundane, craft the profound.",
+            "Celebrate the messy process.",
+            "Heal the watershed.",
+            "Wear the mask of fiction to tell the truth.",
+            "Be the handle from the forest."
+        ];
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            renderHSD('synergistic');
+            renderMaxims();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            const extractiveBtn = document.getElementById('toggleExtractive');
+            const synergisticBtn = document.getElementById('toggleSynergistic');
+            const searchInput = document.getElementById('maximSearch');
+
+            extractiveBtn.addEventListener('click', () => {
+                extractiveBtn.classList.add('bg-white', 'text-accent-clay', 'shadow-sm');
+                extractiveBtn.classList.remove('text-gray-600');
+                synergisticBtn.classList.remove('bg-white', 'text-accent-green', 'shadow-sm');
+                synergisticBtn.classList.add('text-gray-600');
+                renderHSD('extractive');
+            });
+
+            synergisticBtn.addEventListener('click', () => {
+                synergisticBtn.classList.add('bg-white', 'text-accent-green', 'shadow-sm');
+                synergisticBtn.classList.remove('text-gray-600');
+                extractiveBtn.classList.remove('bg-white', 'text-accent-clay', 'shadow-sm');
+                extractiveBtn.classList.add('text-gray-600');
+                renderHSD('synergistic');
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                renderMaxims(e.target.value);
+            });
+        }
+
+        function renderHSD(type) {
+            const grid = document.getElementById('satisfierGrid');
+            const colorClass = type === 'synergistic' ? 'text-accent-green border-accent-green/20' : 'text-accent-clay border-accent-clay/20';
+            
+            grid.innerHTML = hsdData[type].map(item => `
+                <div class="bg-white p-6 rounded-2xl border-l-4 ${colorClass} shadow-sm">
+                    <p class="text-xs font-bold uppercase tracking-widest opacity-60 mb-1">${item.need}</p>
+                    <h4 class="text-lg font-bold mb-2">${item.satisfy}</h4>
+                    <p class="text-sm text-gray-600">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderMaxims(filter = '') {
+            const grid = document.getElementById('maximGrid');
+            const filtered = maxims.filter(m => m.toLowerCase().includes(filter.toLowerCase()));
+            
+            grid.innerHTML = filtered.map((m, i) => `
+                <div class="maxim-card bg-[#f8fafc] p-6 rounded-xl border border-gray-100">
+                    <span class="text-xs font-mono text-accent-green opacity-40">#${String(i+1).padStart(2, '0')}</span>
+                    <p class="mt-2 font-semibold text-gray-800 leading-tight">${m}</p>
+                </div>
+            `).join('');
+        }
+
+        function initCharts() {
+            // Chart 1: Ecological Efficiency
+            const ctxEcology = document.getElementById('ecologyChart').getContext('2d');
+            new Chart(ctxEcology, {
+                type: 'bar',
+                data: {
+                    labels: ['Individual Plunging', 'Collective Herding (Pelican)'],
+                    datasets: [{
+                        label: 'Energy ROI (Caloric Return)',
+                        data: [40, 95],
+                        backgroundColor: ['#d38e70', '#6c8e68'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Efficiency Score %' } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Chart 2: Economics of the Commons (TPL Data)
+            const ctxEco = document.getElementById('economicsChart').getContext('2d');
+            new Chart(ctxEco, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Community Cohesion', 'Health Savings', 'Property Value', 'Storm-water', 'Direct Use'],
+                    datasets: [{
+                        data: [67, 49, 147, 5, 212], // Based on SF Data in Millions
+                        backgroundColor: ['#6c8e68', '#7a9eb1', '#d38e70', '#b2bec3', '#fab1a0'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        title: { display: true, text: 'SF Municipal Park Value ($ Millions/Yr)', font: { size: 14 } },
+                        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

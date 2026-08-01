@@ -3,15 +3,89 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Page not found</title>
+  <title>Page not found | Syntropic Epoch</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 2rem; line-height: 1.5; }
-    a { color: #0b57d0; }
+    :root {
+      --bg-warm: #fdfaf6;
+      --text-main: #2d3436;
+      --accent-green: #6c8e68;
+      --accent-clay: #d38e70;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, var(--bg-warm) 50%, #f7f1e8 100%);
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+
+    .panel {
+      max-width: 720px;
+      width: 100%;
+      border: 1px solid rgba(108, 142, 104, 0.2);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 40px rgba(45, 52, 54, 0.08);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 1rem auto 0;
+      max-width: 56ch;
+      line-height: 1.6;
+      color: #576166;
+    }
+
+    .kicker {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--accent-green);
+      margin-bottom: 1rem;
+    }
+
+    .cta {
+      margin-top: 1.5rem;
+      display: inline-block;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.3rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .accent { color: var(--accent-clay); }
   </style>
 </head>
 <body>
-  <h1>404 — Page not found</h1>
-  <p>The page you requested does not exist.</p>
-  <p><a href="/">Return to home</a></p>
+  <main class="panel">
+    <div class="kicker">Syntropic Epoch</div>
+    <h1>404 — The path has <span class="accent">forked</span></h1>
+    <p>The page you requested is not available. Return to the framework home and continue exploring ecology, psychology, economics, and regenerative action.</p>
+    <a class="cta" href="/">Return to home</a>
+  </main>
 </body>
 </html>
